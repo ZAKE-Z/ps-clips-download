@@ -10,7 +10,7 @@ from urllib.request import (
     HTTPRedirectHandler, ProxyHandler, Request, build_opener,
 )
 
-PROXY = os.environ.get("PSCLIPS_PROXY", "").strip()
+PROXY = os.environ.get("PROXY", "").strip()
 OAUTH = "https://ca.account.sony.com/api/authz/v3/oauth"
 GALLERY = (
     "https://m.np.playstation.com/api/gameMediaService/v2/c2s/"

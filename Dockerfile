@@ -5,7 +5,9 @@ RUN apt-get update \
 ENV PYTHONUNBUFFERED=1 \
     CONFIG_DIR=/data/config \
     MEDIA_DIR=/data/media \
-    PORT=80
+    PORT=8095 \
+    PROXY= \
+    TRUSTED_SUBNETS=
 WORKDIR /app
 COPY psclips-admin.py psclips-core.py entrypoint.sh ./
 RUN useradd --system --uid 1000 --home-dir /var/lib/psclips --no-create-home \
@@ -14,5 +16,5 @@ RUN useradd --system --uid 1000 --home-dir /var/lib/psclips --no-create-home \
  && chown -R psclips:psclips /data \
  && chmod 0755 entrypoint.sh
 VOLUME ["/data/media"]
-EXPOSE 80
+EXPOSE 8095
 ENTRYPOINT ["./entrypoint.sh"]

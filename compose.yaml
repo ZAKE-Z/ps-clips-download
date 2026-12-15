@@ -14,6 +14,11 @@ services:
       # 可选 HTTP 代理，留空为不使用代理
       PROXY: ${PROXY:-}
       TRUSTED_SUBNETS: ${TRUSTED_SUBNETS:-}
+      # 可选：Sony OAuth 参数（用于粘贴 npsso 登录）
+      PSCLIPS_OAUTH_CLIENT_ID: ${PSCLIPS_OAUTH_CLIENT_ID:-}
+      PSCLIPS_OAUTH_CLIENT_SECRET: ${PSCLIPS_OAUTH_CLIENT_SECRET:-}
+      PSCLIPS_OAUTH_REDIRECT_URI: ${PSCLIPS_OAUTH_REDIRECT_URI:-}
+      PSCLIPS_OAUTH_SCOPES: ${PSCLIPS_OAUTH_SCOPES:-psn:mobile.v2.core psn:clientapp}
     volumes:
       # 必选：素材保存目录
       - ./ps-clips-media:/data/media

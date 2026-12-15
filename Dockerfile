@@ -7,7 +7,11 @@ ENV PYTHONUNBUFFERED=1 \
     MEDIA_DIR=/data/media \
     PORT=8095 \
     PROXY= \
-    TRUSTED_SUBNETS=
+    TRUSTED_SUBNETS= \
+    PSCLIPS_OAUTH_CLIENT_ID= \
+    PSCLIPS_OAUTH_CLIENT_SECRET= \
+    PSCLIPS_OAUTH_REDIRECT_URI= \
+    PSCLIPS_OAUTH_SCOPES="psn:mobile.v2.core psn:clientapp"
 WORKDIR /app
 COPY psclips-admin.py psclips-core.py entrypoint.sh ./
 RUN useradd --system --uid 1000 --home-dir /var/lib/psclips --no-create-home \

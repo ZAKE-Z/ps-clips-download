@@ -9,6 +9,7 @@ This fork turns [PlayStation Clip Viewer](https://github.com/CallMeTak/playstati
 - Bilingual (English / 简体中文) web gallery with previews, filters, and status per capture
 - Staging folder → verified backup to a **local folder** (`/data/media`) **or WebDAV** (choose one in Storage settings)
 - Automatic syncing for videos and screenshots every 5 minutes, with per-file failure history, retry controls, and tasks that survive restarts
+- Local backups live in `<media>/<game>/<file>`; identical files are skipped by SHA-256, and a same-name file with different content is saved with a `_2` suffix
 - SHA-256 verified cleanup of staged files; captures keep their Sony titles and are filed by game
 
 ## Docker deployment
@@ -60,6 +61,7 @@ The bundled `compose.yaml` and image preset `PORT`, `PROXY`, and `TRUSTED_SUBNET
 - 中英文双语网页图库：预览、筛选、每个素材的云端/暂存/备份状态
 - 素材先进暂存目录，再备份到 **本地目录**（`/data/media`）**或 WebDAV**（在「存储」中二选一），备份后回读校验
 - 视频和截图默认每 5 分钟自动同步；逐文件失败记录、一键重试，批量任务重启后续跑
+- 本地备份直接保存到 `<媒体目录>/<游戏名>/<文件名>`；相同内容按 SHA-256 跳过，同名但内容不同时自动加 `_2` 后缀保存
 - 按游戏归档、保留 Sony 标题；校验通过后才清理暂存
 
 ### Docker 部署

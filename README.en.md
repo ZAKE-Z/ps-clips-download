@@ -43,6 +43,7 @@ The bundled `compose.yaml` and the image preset `PORT`, `PROXY`, and `TRUSTED_SU
 
 - Click a thumbnail to preview; filter by type or status, then select and download. Normal downloads skip previously verified backups. **Force redownload** restores a missing backup without overwriting a conflicting file of the same name.
 - Captures are filed by game and keep the Sony title. The extension matches the downloaded media format. A local backup goes to `/data/media`; staged files live under `/data/config/captures` unless `/data/config` is not mounted.
+- Local backups live in `<media>/<game>/<file>`; identical files are skipped by SHA-256, and same-name files with different content are saved with a `_2` suffix.
 - Open **Task history** for per-file problems and retry controls. A restart resumes pending work; a complete staged copy can go straight to backup. Clearing failure history keeps retryable entries and does not delete media.
 - Automatic downloads for videos and screenshots are both on by default. The service checks every five minutes once Sony and storage are configured. Only captures available in Sony's cloud can be downloaded.
 - **Clean staging** verifies the backup copy against SHA-256 before removing staged videos. It never deletes screenshots, cloud copies, backup files, or WebDAV copies.

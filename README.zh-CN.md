@@ -4,7 +4,7 @@
 
 在无桌面的 Linux 上浏览和备份自己的 PlayStation 视频与截图。管理页提供中英文切换，支持预览、按游戏归档、批量任务重启后续跑、逐文件失败重试，以及校验备份副本后清理暂存。服务器不需要安装桌面或浏览器。
 
-这是 [PlayStation Clip Viewer](https://github.com/CallMeTak/playstation-clip-viewer) 的非官方分叉。网页实现位于 `psclips-admin.py` 与 `psclips-core.py`；借用自上游的 PSN 接口参数可在 `psclips-core.py` 中查看。镜像内不包含 Sony OAuth 凭据。
+这是 [PlayStation Clip Viewer](https://github.com/CallMeTak/playstation-clip-viewer) 的非官方分叉。网页实现位于 `psclips-admin.py` 与 `psclips-core.py`；借用自上游的 PSN 接口参数可在 `psclips-core.py` 中查看。镜像已预设上游公开的 PlayStation OAuth 客户端参数，可通过环境变量覆盖。
 
 ## Docker 部署
 
@@ -37,7 +37,7 @@ docker compose up -d
 # 浏览器打开 http://<宿主机IP>:8095/
 ```
 
-`compose.yaml` 与镜像预设了 `PORT`、`PROXY`、`TRUSTED_SUBNETS`（`PROXY` 留空即不使用代理）。`/data/media` 为必选映射，保存下载的素材；`/data/config` 为可选映射，保存数据库、设置和凭据（不映射则删除容器后丢失）。默认允许局域网私有地址与本机回环访问（包括 bridge 端口映射），只有额外来源网段才需要填写 `TRUSTED_SUBNETS`。Sony OAuth 客户端凭据由部署者通过 `PSCLIPS_OAUTH_CLIENT_ID`、`PSCLIPS_OAUTH_CLIENT_SECRET`、`PSCLIPS_OAUTH_REDIRECT_URI`（及可选 `PSCLIPS_OAUTH_SCOPES`）环境变量提供。
+`compose.yaml` 与镜像预设了 `PORT`、`PROXY`、`TRUSTED_SUBNETS`（`PROXY` 留空即不使用代理）。`/data/media` 为必选映射，保存下载的素材；`/data/config` 为可选映射，保存数据库、设置和凭据（不映射则删除容器后丢失）。默认允许局域网私有地址与本机回环访问（包括 bridge 端口映射），只有额外来源网段才需要填写 `TRUSTED_SUBNETS`。镜像已预设上游公开的 PlayStation OAuth 客户端参数；如需替换，可通过 `PSCLIPS_OAUTH_CLIENT_ID`、`PSCLIPS_OAUTH_CLIENT_SECRET`、`PSCLIPS_OAUTH_REDIRECT_URI`（及可选 `PSCLIPS_OAUTH_SCOPES`）环境变量覆盖。
 
 ## 日常使用
 

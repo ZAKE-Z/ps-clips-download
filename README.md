@@ -42,7 +42,7 @@ docker compose up -d
 # open http://<host-ip>:8095/
 ```
 
-The bundled `compose.yaml` and image preset `PORT`, `PROXY`, and `TRUSTED_SUBNETS` (leave `PROXY` empty to disable the proxy). `/data/media` is required and holds your captures. `/data/config` is optional and keeps the database, settings, and credentials; without it, data inside the container is lost when the container is removed. Private LAN and loopback clients are allowed by default, including bridge port mappings; `TRUSTED_SUBNETS` is only needed for additional source networks. Sony OAuth client credentials are supplied by the operator via `PSCLIPS_OAUTH_CLIENT_ID`, `PSCLIPS_OAUTH_CLIENT_SECRET`, `PSCLIPS_OAUTH_REDIRECT_URI` (and optional `PSCLIPS_OAUTH_SCOPES`) environment variables; none are included in the image.
+The bundled `compose.yaml` and image preset `PORT`, `PROXY`, and `TRUSTED_SUBNETS` (leave `PROXY` empty to disable the proxy). `/data/media` is required and holds your captures. `/data/config` is optional and keeps the database, settings, and credentials; without it, data inside the container is lost when the container is removed. Private LAN and loopback clients are allowed by default, including bridge port mappings; `TRUSTED_SUBNETS` is only needed for additional source networks. The image presets the public upstream PlayStation OAuth client parameters; override `PSCLIPS_OAUTH_CLIENT_ID`, `PSCLIPS_OAUTH_CLIENT_SECRET`, `PSCLIPS_OAUTH_REDIRECT_URI` (and optional `PSCLIPS_OAUTH_SCOPES`) via environment variables if needed.
 
 ## Acknowledgements
 
@@ -91,7 +91,7 @@ docker compose up -d
 # 浏览器打开 http://<宿主机IP>:8095/
 ```
 
-`compose.yaml` 与镜像预设了 `PORT`、`PROXY`、`TRUSTED_SUBNETS`（`PROXY` 留空即不使用代理）。`/data/media` 为必选映射，保存下载的素材；`/data/config` 为可选映射，保存数据库、设置和凭据（不映射则删除容器后丢失）。默认允许局域网私有地址与本机回环访问（包括 bridge 端口映射），只有额外来源网段才需要填写 `TRUSTED_SUBNETS`。Sony OAuth 客户端凭据由部署者通过 `PSCLIPS_OAUTH_CLIENT_ID`、`PSCLIPS_OAUTH_CLIENT_SECRET`、`PSCLIPS_OAUTH_REDIRECT_URI`（及可选 `PSCLIPS_OAUTH_SCOPES`）环境变量提供，镜像内不含任何凭据。
+`compose.yaml` 与镜像预设了 `PORT`、`PROXY`、`TRUSTED_SUBNETS`（`PROXY` 留空即不使用代理）。`/data/media` 为必选映射，保存下载的素材；`/data/config` 为可选映射，保存数据库、设置和凭据（不映射则删除容器后丢失）。默认允许局域网私有地址与本机回环访问（包括 bridge 端口映射），只有额外来源网段才需要填写 `TRUSTED_SUBNETS`。镜像已预设上游公开的 PlayStation OAuth 客户端参数；如需替换，可通过 `PSCLIPS_OAUTH_CLIENT_ID`、`PSCLIPS_OAUTH_CLIENT_SECRET`、`PSCLIPS_OAUTH_REDIRECT_URI`（及可选 `PSCLIPS_OAUTH_SCOPES`）环境变量覆盖。
 
 ### 致谢
 

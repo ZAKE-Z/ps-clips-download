@@ -8,9 +8,9 @@ ENV PYTHONUNBUFFERED=1 \
     PORT=8095 \
     PROXY= \
     TRUSTED_SUBNETS= \
-    PSCLIPS_OAUTH_CLIENT_ID= \
-    PSCLIPS_OAUTH_CLIENT_SECRET= \
-    PSCLIPS_OAUTH_REDIRECT_URI= \
+    PSCLIPS_OAUTH_CLIENT_ID=09515159-7237-4370-9b40-3806e67c0891 \
+    PSCLIPS_OAUTH_CLIENT_SECRET=ucPjka5tntB2KqsP \
+    PSCLIPS_OAUTH_REDIRECT_URI=com.scee.psxandroid.scecompcall://redirect \
     PSCLIPS_OAUTH_SCOPES="psn:mobile.v2.core psn:clientapp"
 WORKDIR /app
 COPY psclips-admin.py psclips-core.py entrypoint.sh ./

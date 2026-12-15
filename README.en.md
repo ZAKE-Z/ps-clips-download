@@ -4,7 +4,7 @@
 
 A headless Linux companion that archives your own PlayStation clips and screenshots to a local folder or WebDAV. Its bilingual, PlayStation-inspired web interface supports previews, batch downloads with restart recovery, per-file retries, and verified staged-file cleanup. It does not need Flutter, a desktop session, or a browser installed on the server.
 
-This is an unofficial fork of [PlayStation Clip Viewer](https://github.com/CallMeTak/playstation-clip-viewer). The web implementation lives in `psclips-admin.py` and `psclips-core.py`; borrowed PSN interface parameters are visible in `psclips-core.py`. No Sony credentials are distributed with the image.
+This is an unofficial fork of [PlayStation Clip Viewer](https://github.com/CallMeTak/playstation-clip-viewer). The web implementation lives in `psclips-admin.py` and `psclips-core.py`; borrowed PSN interface parameters are visible in `psclips-core.py`. The image presets the public upstream PlayStation OAuth client parameters; override the `PSCLIPS_OAUTH_*` environment variables if needed.
 
 ## Docker deployment
 
@@ -37,7 +37,7 @@ docker compose up -d
 # open http://<host-ip>:8095/
 ```
 
-The bundled `compose.yaml` and the image preset `PORT`, `PROXY`, and `TRUSTED_SUBNETS`; leave `PROXY` empty to disable the proxy. `/data/media` is required and holds your captures. `/data/config` is optional and keeps the database, settings, and credentials; without it, data inside the container is lost when the container is removed. Private LAN and loopback clients are allowed by default, including bridge port mappings; set `TRUSTED_SUBNETS` only for additional source networks. Supply Sony OAuth client credentials through `PSCLIPS_OAUTH_CLIENT_ID`, `PSCLIPS_OAUTH_CLIENT_SECRET`, and `PSCLIPS_OAUTH_REDIRECT_URI` (plus optional `PSCLIPS_OAUTH_SCOPES`) environment variables.
+The bundled `compose.yaml` and the image preset `PORT`, `PROXY`, and `TRUSTED_SUBNETS`; leave `PROXY` empty to disable the proxy. `/data/media` is required and holds your captures. `/data/config` is optional and keeps the database, settings, and credentials; without it, data inside the container is lost when the container is removed. Private LAN and loopback clients are allowed by default, including bridge port mappings; set `TRUSTED_SUBNETS` only for additional source networks. The image presets the public upstream PlayStation OAuth client parameters; override `PSCLIPS_OAUTH_CLIENT_ID`, `PSCLIPS_OAUTH_CLIENT_SECRET`, and `PSCLIPS_OAUTH_REDIRECT_URI` (plus optional `PSCLIPS_OAUTH_SCOPES`) via environment variables if needed.
 
 ## Daily use
 

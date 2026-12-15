@@ -16,18 +16,23 @@ GALLERY = (
     "https://m.np.playstation.com/api/gameMediaService/v2/c2s/"
     "category/cloudMediaGallery/ugcType/all"
 )
-# OAuth configuration is supplied by the operator, never checked into Git.
-CLIENT_ID = os.environ.get("PSCLIPS_OAUTH_CLIENT_ID", "").strip()
+# Defaults mirror the public upstream PlayStation OAuth client; override via env if needed.
+DEFAULT_CLIENT_ID = "09515159-7237-4370-9b40-3806e67c0891"
+DEFAULT_CLIENT_SECRET = "ucPjka5tntB2KqsP"
+DEFAULT_REDIRECT_URI = "com.scee.psxandroid.scecompcall://redirect"
+CLIENT_ID = os.environ.get("PSCLIPS_OAUTH_CLIENT_ID", "").strip() or DEFAULT_CLIENT_ID
 
 
 def client_authorization():
-    client_secret = os.environ.get("PSCLIPS_OAUTH_CLIENT_SECRET", "")
+    client_secret = (os.environ.get("PSCLIPS_OAUTH_CLIENT_SECRET", "").strip()
+                     or DEFAULT_CLIENT_SECRET)
     if not CLIENT_ID or not client_secret or not REDIRECT:
         raise TestError("Configure the authorized PSN OAuth client credentials on the server")
     return "Basic " + base64.b64encode(f"{CLIENT_ID}:{client_secret}".encode()).decode()
 
 
-REDIRECT = os.environ.get("PSCLIPS_OAUTH_REDIRECT_URI", "")
+REDIRECT = (os.environ.get("PSCLIPS_OAUTH_REDIRECT_URI", "").strip()
+            or DEFAULT_REDIRECT_URI)
 SCOPE = os.environ.get("PSCLIPS_OAUTH_SCOPES", "psn:mobile.v2.core psn:clientapp")
 
 

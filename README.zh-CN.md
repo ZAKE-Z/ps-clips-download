@@ -8,6 +8,8 @@
 
 ## Docker 部署
 
+> 飞牛 fnOS 用户：在「Docker → 镜像」里用镜像创建容器时，fnOS 会拿镜像路径里的命名空间（`zake-z`）预填容器名称。请把容器名改为 `psclip`，或直接用仓库里的 `compose.yaml` 部署（已写入 `container_name: psclip`）。
+
 镜像：`ghcr.io/zake-z/ps-gallery-dl`（GitHub Actions 构建，amd64 + arm64）。默认容器名：`psclip`。宿主机默认端口 **8095** 映射到容器 **8095**。
 
 ```yaml

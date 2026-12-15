@@ -8,6 +8,8 @@ This is an unofficial fork of [PlayStation Clip Viewer](https://github.com/CallM
 
 ## Docker deployment
 
+> fnOS users: when creating a container from the image in Docker → Images, fnOS pre-fills the container name from the image namespace (`zake-z`). Change it to `psclip` in the container-name field, or deploy with `compose.yaml` (already sets `container_name: psclip`).
+
 Image: `ghcr.io/zake-z/ps-gallery-dl` (built by GitHub Actions, amd64 + arm64). Default container name: `psclip`. Default host port **8095** maps to container port **8095**.
 
 ```yaml
